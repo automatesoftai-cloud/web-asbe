@@ -816,10 +816,10 @@ document.querySelectorAll('[data-fade]').forEach(el => obs.observe(el));
 
 <script>
 (() => {
-  const WEBHOOK = ''; // pendiente: direccion de n8n que guarda en Airtable
+  const WEBHOOK = 'https://n8n.srv1075645.hstgr.cloud/webhook/asbe-precualificacion';
   const Q = [
     ['nivel', '¿Tienes claro lo que necesitas?', ['No, hay mucho ruido y necesito que me orientes', 'Más o menos, he probado alguna herramienta de IA', 'Sí, sé qué quiero automatizar']],
-    ['equipo', '¿Trabajas solo o con equipo?', ['Trabajo solo', 'Somos 2 o 3', 'Somos 4 o más']],
+    ['equipo', '¿Trabajas solo o con equipo?', ['Solo yo', '2 a 5 personas', '6 a 15 personas', 'Más de 15 personas']],
     ['contactos', '¿Cuántos contactos te entran al mes?', ['Menos de 30', 'Entre 30 y 100', 'Más de 100']],
     ['decision', '¿La decisión depende de ti?', ['Sí, decido yo', 'No, tengo que consultarlo con alguien']],
     ['inversion', '¿Estás dispuesto a invertir mensualmente en un sistema que te garantiza ganar tiempo y tranquilidad?', ['Sí, si es lo que necesito', 'Ahora mismo no es mi prioridad']]
@@ -849,7 +849,7 @@ document.querySelectorAll('[data-fade]').forEach(el => obs.observe(el));
       + '<input name="telefono" type="tel" placeholder="Teléfono" aria-label="Teléfono" required autocomplete="tel">'
       + '<input name="correo" type="email" placeholder="Correo" aria-label="Correo" required autocomplete="email">'
       + '<input name="empresa" placeholder="Empresa (opcional)" aria-label="Empresa" autocomplete="organization">'
-      + '<label class="qf-ok"><input type="checkbox" required> <span>Acepto la <a href="privacidad.html" target="_blank">política de privacidad</a>.</span></label>'
+      + '<label class="qf-ok"><input type="checkbox" name="acepta" required> <span>Acepto la <a href="privacidad.html" target="_blank">política de privacidad</a>.</span></label>'
       + '<button class="btn qf-wa">Enviar por WhatsApp</button><p role="alert"></p></form>';
     const form = body.querySelector('form');
     form.onsubmit = async e => {
@@ -869,7 +869,7 @@ document.querySelectorAll('[data-fade]').forEach(el => obs.observe(el));
       if (!WEBHOOK) window.open(url, '_blank', 'noopener');
       step.textContent = ''; bar.style.width = '100%';
       title.textContent = WEBHOOK ? '¡Gracias! Hablamos pronto.' : 'Último paso: envía el mensaje en WhatsApp.';
-      body.innerHTML = '<a class="btn qf-wa" href="' + url + '" target="_blank" rel="noopener">Abrir WhatsApp</a>'
+      body.innerHTML = '<a class="btn qf-wa" href="' + url + '" target="_blank" rel="noopener">Escríbeme por WhatsApp</a>'
         + '<a class="btn btn-primary" href="https://calendar.app.google/gmzV5ZdDFm3dAgZr5" target="_blank" rel="noopener">Reservar llamada</a>';
     };
     back();

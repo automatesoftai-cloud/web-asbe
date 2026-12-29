@@ -850,7 +850,7 @@ document.querySelectorAll('[data-fade]').forEach(el => obs.observe(el));
       + '<input name="correo" type="email" placeholder="Correo" aria-label="Correo" required autocomplete="email">'
       + '<input name="empresa" placeholder="Empresa (opcional)" aria-label="Empresa" autocomplete="organization">'
       + '<label class="qf-ok"><input type="checkbox" name="acepta" required> <span>Acepto la <a href="privacidad.html" target="_blank">política de privacidad</a>.</span></label>'
-      + '<button class="btn qf-wa">Enviar por WhatsApp</button><p role="alert"></p></form>';
+      + '<button class="btn btn-primary">Enviar</button><p role="alert"></p></form>';
     const form = body.querySelector('form');
     form.onsubmit = async e => {
       e.preventDefault();
@@ -869,8 +869,7 @@ document.querySelectorAll('[data-fade]').forEach(el => obs.observe(el));
       if (!WEBHOOK) window.open(url, '_blank', 'noopener');
       step.textContent = ''; bar.style.width = '100%';
       title.textContent = WEBHOOK ? '¡Gracias! Hablamos pronto.' : 'Último paso: envía el mensaje en WhatsApp.';
-      body.innerHTML = '<p style="margin-bottom:14px">Si quieres hablar ya, escríbeme directamente.</p><a class="btn qf-wa" href="' + url + '" target="_blank" rel="noopener">Escríbeme por WhatsApp</a>'
-        + '<a class="btn btn-primary" href="https://calendar.app.google/gmzV5ZdDFm3dAgZr5" target="_blank" rel="noopener">Reservar llamada</a>';
+      body.innerHTML = '<a class="btn qf-wa" href="' + url + '" target="_blank" rel="noopener">Escríbeme ya por WhatsApp</a>';
     };
     back();
   };

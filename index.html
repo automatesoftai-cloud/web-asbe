@@ -903,5 +903,17 @@ document.querySelectorAll('[data-fade]').forEach(el => obs.observe(el));
   document.querySelectorAll('.res-num, .kpi-val').forEach(el => io.observe(el));
 })();
 </script>
+<script>
+/* menu sin ancla */
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a) return;
+  e.preventDefault();
+  const id = a.getAttribute('href').slice(1);
+  if (id) document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+  else window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+</script>
 </body>
 </html>

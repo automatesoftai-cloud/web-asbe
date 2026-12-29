@@ -865,7 +865,7 @@ document.querySelectorAll('[data-fade]').forEach(el => obs.observe(el));
         .concat(Q.map(([k, t]) => t + ' ' + data[k]))
         .concat(['', 'Nombre: ' + data.nombre, 'Teléfono: ' + data.telefono, 'Correo: ' + data.correo, data.empresa ? 'Empresa: ' + data.empresa : ''])
         .join('\n').trim();
-      const url = 'https://wa.me/34614867914?text=' + encodeURIComponent(WEBHOOK ? 'Hola Sofía, vengo de la web de ASBE.' : texto);
+      const url = 'https://wa.me/34614867914?text=' + encodeURIComponent(WEBHOOK ? 'Hola Sofía, vengo de tu web y me gustaría agendar una llamada para saber cómo empezar a ganar más tiempo en mi negocio.' : texto);
       if (!WEBHOOK) window.open(url, '_blank', 'noopener');
       step.textContent = ''; bar.style.width = '100%';
       title.textContent = WEBHOOK ? '¡Gracias! Hablamos pronto.' : 'Último paso: envía el mensaje en WhatsApp.';
